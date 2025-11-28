@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0f19">
+<title>Neon Rush</title>
+<link rel="preload" href="style.css" as="style">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="screen-start" class="screen active">
+    <div class="logo">Neon Rush</div>
+    <div class="controls">
+      <button id="btn-start">開始</button>
+      <button id="btn-levels">關卡選擇</button>
+    </div>
+    <div class="options">
+      <button id="btn-volume" aria-label="音量">🔊</button>
+    </div>
+    <div class="hints">
+      <div class="hint">電腦：空格/↑跳躍，↓滑鏟</div>
+      <div class="hint">手機：右半屏跳躍，左半屏滑鏟</div>
+    </div>
+  </div>
+
+  <div id="screen-levels" class="screen">
+    <div class="header">
+      <div class="title">選擇關卡</div>
+      <button id="btn-back-start">返回</button>
+    </div>
+    <div class="levels-grid">
+      <button class="level" data-level="1">1</button>
+      <button class="level" data-level="2">2</button>
+      <button class="level" data-level="3">3</button>
+      <button class="level" data-level="4">4</button>
+      <button class="level" data-level="5">5</button>
+      <button class="level" data-level="6">6</button>
+      <button class="level" data-level="7">7</button>
+      <button class="level" data-level="8">8</button>
+      <button class="level" data-level="9">9</button>
+      <button class="level" data-level="10">10</button>
+    </div>
+  </div>
+
+  <div id="screen-game" class="screen">
+    <div id="hud">
+      <div class="stat">關卡<span id="hud-level">1</span></div>
+      <div class="stat">距離<span id="hud-distance">0</span>m</div>
+      <div class="stat">分數<span id="hud-coins">0</span></div>
+      <div class="stat">最高<span id="hud-best">0</span></div>
+      <div id="hud-health" class="stat">
+        <div class="bar"><div id="hud-health-fill" class="fill"></div></div>
+      </div>
+      <button id="btn-pause" aria-label="暫停">⏸</button>
+      <button id="btn-volume-ingame" aria-label="音量">🔊</button>
+    </div>
+
+    <div id="playfield">
+      <div id="parallax">
+        <div class="layer" id="layer-back"></div>
+        <div class="layer" id="layer-mid"></div>
+        <div class="layer" id="layer-front"></div>
+      </div>
+      <canvas id="canvas-bg"></canvas>
+      <div id="ground"></div>
+      <div id="obstacles"></div>
+      <div id="player"></div>
+      <div id="effects"></div>
+      <div id="touch-left" data-action="slide"></div>
+      <div id="touch-right" data-action="jump"></div>
+      <div id="touch-center" data-action="pause"></div>
+    </div>
+
+    <div id="overlay-pause" class="overlay">
+      <div class="box">
+        <div class="title">暫停</div>
+        <div class="actions">
+          <button id="btn-resume">繼續</button>
+          <button id="btn-exit">退出</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-complete" class="overlay">
+      <div class="box">
+        <div class="title">過關</div>
+        <div id="rating">
+          <span class="star" data-id="1"></span>
+          <span class="star" data-id="2"></span>
+          <span class="star" data-id="3"></span>
+        </div>
+        <div class="summary">
+          <div class="row">用時<span id="result-time">0</span>s</div>
+          <div class="row">分數<span id="result-coins">0</span></div>
+        </div>
+        <div class="actions">
+          <button id="btn-next">下一關</button>
+          <button id="btn-retry">重試</button>
+          <button id="btn-level-menu">關卡選擇</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay-gameover" class="overlay">
+      <div class="box">
+        <div class="title">遊戲結束</div>
+        <div class="actions">
+          <button id="btn-restart">重新開始</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hint" class="hint"></div>
+  </div>
+
+  <audio id="audio-bgm" loop></audio>
+  <audio id="audio-jump"></audio>
+  <audio id="audio-slide"></audio>
+  <audio id="audio-coin"></audio>
+  <audio id="audio-death"></audio>
+  <audio id="audio-clear"></audio>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
